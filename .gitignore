@@ -1,0 +1,7 @@
+node_modules/
+dist-app/
+*.dmg
+*.app
+.DS_Store
+ai-config.json
+*.log

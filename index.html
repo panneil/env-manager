@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+    <title>环境管理器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="titlebar"><span class="drag">环境管理器 · Env Manager</span></div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="env">环境变量</button>
+      <button class="tab" data-tab="runtime">运行环境</button>
+      <button class="tab" data-tab="sw">软件与服务</button>
+      <button class="tab" data-tab="ai">AI 管理</button>
+    </nav>
+
+    <main>
+      <!-- ===== 环境变量 ===== -->
+      <section id="tab-env" class="panel active">
+        <div class="toolbar">
+          <button id="env-refresh" class="btn">刷新</button>
+          <button id="env-add" class="btn primary">+ 新增变量</button>
+          <input id="env-search" class="search" placeholder="搜索变量名…" />
+        </div>
+
+        <h3 class="section-title">PATH 路径（绿色=存在，红色=已失效）</h3>
+        <div id="path-list" class="path-list"></div>
+
+        <h3 class="section-title">配置文件中定义的变量（可编辑，写入 ~/.zshrc 等）</h3>
+        <div id="env-file-vars" class="table"></div>
+
+        <h3 class="section-title">当前生效的全部环境变量（只读）</h3>
+        <div id="env-process" class="table compact"></div>
+      </section>
+
+      <!-- ===== 运行环境 ===== -->
+      <section id="tab-runtime" class="panel">
+        <div class="toolbar">
+          <button id="rt-refresh" class="btn">刷新</button>
+        </div>
+
+        <h3 class="section-title">Python 解释器</h3>
+        <div id="rt-pythons" class="cards"></div>
+
+        <h3 class="section-title">Node.js</h3>
+        <div id="rt-node" class="cards"></div>
+
+        <h3 class="section-title">Conda 环境</h3>
+        <div id="rt-conda" class="cards"></div>
+
+        <h3 class="section-title">虚拟环境 venv（本工具创建/记录）</h3>
+        <div class="toolbar inline">
+          <button id="venv-create" class="btn primary">+ 创建 venv</button>
+        </div>
+        <div id="rt-venvs" class="cards"></div>
+      </section>
+
+      <!-- ===== 软件与服务 ===== -->
+      <section id="tab-sw" class="panel">
+        <div class="toolbar">
+          <button id="sw-refresh" class="btn">刷新</button>
+        </div>
+
+        <h3 class="section-title">Homebrew 软件包</h3>
+        <div id="sw-brew" class="table"></div>
+
+        <h3 class="section-title">Homebrew 后台服务</h3>
+        <div id="sw-services" class="table"></div>
+
+        <h3 class="section-title">运行中的进程（按 CPU 排序，前 40）</h3>
+        <div id="sw-procs" class="table compact"></div>
+      </section>
+      <!-- ===== AI 管理（硅基流动）===== -->
+      <section id="tab-ai" class="panel">
+        <h3 class="section-title">硅基流动 SiliconFlow 接入</h3>
+        <div class="ai-config card" style="display:block">
+          <label class="ai-label">API Key</label>
+          <div class="row-inline">
+            <input id="ai-key" type="password" placeholder="sk-..." />
+            <button id="ai-save" class="btn primary">保存</button>
+            <button id="ai-test" class="btn">测试连接</button>
+          </div>
+          <div id="ai-key-status" class="sub" style="margin-top:6px"></div>
+
+          <label class="ai-label">API 地址（默认硅基流动）</label>
+          <input id="ai-base" placeholder="https://api.siliconflow.cn/v1" />
+        </div>
+
+        <h3 class="section-title">账户信息</h3>
+        <div id="ai-account" class="cards"><div class="empty">点「测试连接」后显示余额</div></div>
+
+        <h3 class="section-title">默认对话模型</h3>
+        <div class="card" style="display:block">
+          <div class="row-inline">
+            <select id="ai-default-model" style="flex:1"><option value="">（未设置）</option></select>
+            <button id="ai-save-model" class="btn">设为默认</button>
+          </div>
+        </div>
+
+        <h3 class="section-title">快速对话测试</h3>
+        <div class="card" style="display:block">
+          <div class="row-inline">
+            <input id="ai-prompt" placeholder="输入一句话测试模型，回车发送" style="flex:1" />
+            <button id="ai-send" class="btn primary">发送</button>
+          </div>
+          <div id="ai-reply" class="ai-reply"></div>
+        </div>
+
+        <h3 class="section-title">可用模型</h3>
+        <div class="toolbar">
+          <button id="ai-load-models" class="btn">加载模型列表</button>
+          <input id="ai-model-search" class="search" placeholder="搜索模型…" />
+        </div>
+        <div id="ai-models" class="table"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- 通用弹窗 -->
+    <div id="modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h3 id="modal-title"></h3>
+        <div id="modal-body"></div>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn">取消</button>
+          <button id="modal-ok" class="btn primary">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

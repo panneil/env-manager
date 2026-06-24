@@ -1,0 +1,15 @@
+{
+  "name": "env-manager",
+  "version": "1.0.0",
+  "description": "图形化管理 macOS 上的环境变量、运行环境与软件服务",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^20.0.1",
+    "electron": "^33.0.0"
+  }
+}
